@@ -1,0 +1,5 @@
+const burger=document.querySelector('.burger'),menu=document.querySelector('nav.menu');
+burger.onclick=()=>{const o=menu.classList.toggle('open');burger.textContent=o?'✕':'☰';burger.setAttribute('aria-expanded',o)};
+document.querySelectorAll('form.demo').forEach(f=>f.onsubmit=e=>{e.preventDefault();f.reset();const b=f.querySelector('button');b.textContent='Reçu (démo)'});
+document.querySelectorAll('.slider').forEach(s=>{const t=s.querySelector('.track');s.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d=+b.dataset.d,max=t.scrollWidth-t.clientWidth;let x=t.scrollLeft+d*(t.clientWidth+14);if(d>0&&t.scrollLeft>=max-5)x=0;if(d<0&&t.scrollLeft<=5)x=max;t.scrollTo({left:x})})});
+document.querySelectorAll('.mq').forEach(m=>m.onclick=()=>{if(matchMedia('(hover:hover)').matches)return;const on=!m.classList.contains('on');document.querySelectorAll('.mq').forEach(o=>{o.classList.remove('on');o.setAttribute('aria-pressed',false)});m.classList.toggle('on',on);m.setAttribute('aria-pressed',on)});
